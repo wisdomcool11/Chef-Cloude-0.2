@@ -12,8 +12,12 @@ function MainBody(){
     })
 
     function getIngredient (formData){
-        const newIngredient = formData.get('ingredient');
+        const newIngredient = formData.get('ingredient').trim();
 
+        if(!newIngredient){
+            alert("Please enter an ingredient before adding!")
+            return  ;
+        }
         setIngredient(prevIngredent =>{
             return [
                 ...prevIngredent,
@@ -39,7 +43,7 @@ function MainBody(){
                 placeholder="e.g oregano..."
                 className="w-2/3 bg-white p-2 md:p-1 pl-3 rounded-lg" />
 
-                <button className="addIngredient w-[120px] md:w-[160px] text-base md:text-xl p-2">
+                <button className="addIngredient w-[120px] md:w-[160px] text-sm md:text-xl p-2">
                     Add ingredient
                 </button>
             </form>
